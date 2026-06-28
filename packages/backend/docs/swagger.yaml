@@ -1,0 +1,84 @@
+basePath: /api/v1
+definitions:
+  backend_internal_model.CalculateRequest:
+    properties:
+      operands:
+        items:
+          type: number
+        minItems: 1
+        type: array
+      operation:
+        type: string
+      precision:
+        type: integer
+    required:
+    - operands
+    - operation
+    type: object
+  backend_internal_model.CalculateResponse:
+    properties:
+      operands:
+        items:
+          type: number
+        type: array
+      operation:
+        type: string
+      result:
+        type: number
+    type: object
+  backend_internal_model.ErrorResponse:
+    properties:
+      code:
+        type: string
+      error:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: A REST API for performing basic and advanced arithmetic operations.
+  title: Calculator API
+  version: "1.0"
+paths:
+  /api/v1/calculate:
+    post:
+      consumes:
+      - application/json
+      description: Execute a supported arithmetic operation with the given operands
+      parameters:
+      - description: Calculation request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/backend_internal_model.CalculateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/backend_internal_model.CalculateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/backend_internal_model.ErrorResponse'
+      summary: Perform a calculation
+      tags:
+      - calculate
+  /api/v1/health:
+    get:
+      description: Returns the service health status
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Health check
+      tags:
+      - health
+swagger: "2.0"

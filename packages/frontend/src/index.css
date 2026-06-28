@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --calc-bg: #f8f9fa;
+  --calc-display: #ffffff;
+  --calc-btn: #e9ecef;
+  --calc-btn-hover: #dee2e6;
+  --calc-btn-operator: #4a90d9;
+  --calc-btn-operator-hover: #357abd;
+  --calc-btn-equals: #28a745;
+  --calc-btn-equals-hover: #218838;
+  --calc-btn-clear: #dc3545;
+  --calc-btn-clear-hover: #c82333;
+  --calc-text: #212529;
+  --calc-text-secondary: #6c757d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --calc-bg: #1a1a2e;
+    --calc-display: #16213e;
+    --calc-btn: #0f3460;
+    --calc-btn-hover: #1a4a7a;
+    --calc-btn-operator: #5b9bd5;
+    --calc-btn-operator-hover: #4a8ac4;
+    --calc-btn-equals: #4caf50;
+    --calc-btn-equals-hover: #3d9140;
+    --calc-btn-clear: #e74c3c;
+    --calc-btn-clear-hover: #c0392b;
+    --calc-text: #e0e0e0;
+    --calc-text-secondary: #a0a0a0;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--calc-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#root {
+  width: 100%;
+}

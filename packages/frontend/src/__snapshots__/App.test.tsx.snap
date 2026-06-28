@@ -1,0 +1,846 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`App snapshots > basic state > renders calculator with initial state 1`] = `
+<div
+  class="h-screen w-full flex items-center justify-center bg-[var(--calc-bg)] sm:min-h-screen sm:p-4"
+>
+  <div
+    class="w-full sm:max-w-md flex flex-col justify-center"
+  >
+    <div
+      class="w-full mb-4"
+    >
+      <div
+        class="bg-[var(--calc-display)] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
+      >
+        <div
+          class="text-right font-bold text-[var(--calc-text)] break-all leading-tight text-4xl"
+        >
+          0
+        </div>
+      </div>
+    </div>
+    <div
+      class="grid grid-cols-4 gap-2 w-full"
+    >
+      <button
+        aria-label="Clear"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-clear)] hover:bg-[var(--calc-btn-clear-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        C
+      </button>
+      <button
+        aria-label="Negative"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        ±
+      </button>
+      <button
+        aria-label="%"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        %
+      </button>
+      <button
+        aria-label="/"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        /
+      </button>
+      <button
+        aria-label="7"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        7
+      </button>
+      <button
+        aria-label="8"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        8
+      </button>
+      <button
+        aria-label="9"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        9
+      </button>
+      <button
+        aria-label="*"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        *
+      </button>
+      <button
+        aria-label="4"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        4
+      </button>
+      <button
+        aria-label="5"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        5
+      </button>
+      <button
+        aria-label="6"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        6
+      </button>
+      <button
+        aria-label="-"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        -
+      </button>
+      <button
+        aria-label="1"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        1
+      </button>
+      <button
+        aria-label="2"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        2
+      </button>
+      <button
+        aria-label="3"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        3
+      </button>
+      <button
+        aria-label="+"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        +
+      </button>
+      <button
+        aria-label="0"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        0
+      </button>
+      <button
+        aria-label="Decimal point"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        .
+      </button>
+      <button
+        aria-label="Square root"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        √
+      </button>
+      <button
+        aria-label="Equals"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-equals)] hover:bg-[var(--calc-btn-equals-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        =
+      </button>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`App snapshots > basic state > renders with a number displayed 1`] = `
+<div
+  class="h-screen w-full flex items-center justify-center bg-[var(--calc-bg)] sm:min-h-screen sm:p-4"
+>
+  <div
+    class="w-full sm:max-w-md flex flex-col justify-center"
+  >
+    <div
+      class="w-full mb-4"
+    >
+      <div
+        class="bg-[var(--calc-display)] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
+      >
+        <div
+          class="text-right font-bold text-[var(--calc-text)] break-all leading-tight text-4xl"
+        >
+          42
+        </div>
+      </div>
+    </div>
+    <div
+      class="grid grid-cols-4 gap-2 w-full"
+    >
+      <button
+        aria-label="Clear"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-clear)] hover:bg-[var(--calc-btn-clear-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        C
+      </button>
+      <button
+        aria-label="Negative"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        ±
+      </button>
+      <button
+        aria-label="%"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        %
+      </button>
+      <button
+        aria-label="/"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        /
+      </button>
+      <button
+        aria-label="7"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        7
+      </button>
+      <button
+        aria-label="8"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        8
+      </button>
+      <button
+        aria-label="9"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        9
+      </button>
+      <button
+        aria-label="*"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        *
+      </button>
+      <button
+        aria-label="4"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        4
+      </button>
+      <button
+        aria-label="5"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        5
+      </button>
+      <button
+        aria-label="6"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        6
+      </button>
+      <button
+        aria-label="-"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        -
+      </button>
+      <button
+        aria-label="1"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        1
+      </button>
+      <button
+        aria-label="2"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        2
+      </button>
+      <button
+        aria-label="3"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        3
+      </button>
+      <button
+        aria-label="+"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        +
+      </button>
+      <button
+        aria-label="0"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        0
+      </button>
+      <button
+        aria-label="Decimal point"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        .
+      </button>
+      <button
+        aria-label="Square root"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        √
+      </button>
+      <button
+        aria-label="Equals"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-equals)] hover:bg-[var(--calc-btn-equals-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        =
+      </button>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`App snapshots > basic state > renders with a result displayed 1`] = `
+<div
+  class="h-screen w-full flex items-center justify-center bg-[var(--calc-bg)] sm:min-h-screen sm:p-4"
+>
+  <div
+    class="w-full sm:max-w-md flex flex-col justify-center"
+  >
+    <div
+      class="w-full mb-4"
+    >
+      <div
+        class="bg-[var(--calc-display)] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
+      >
+        <div
+          class="text-right font-bold text-[var(--calc-text)] break-all leading-tight text-4xl"
+        >
+          15
+        </div>
+      </div>
+    </div>
+    <div
+      class="grid grid-cols-4 gap-2 w-full"
+    >
+      <button
+        aria-label="Clear"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-clear)] hover:bg-[var(--calc-btn-clear-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        C
+      </button>
+      <button
+        aria-label="Negative"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        ±
+      </button>
+      <button
+        aria-label="%"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        %
+      </button>
+      <button
+        aria-label="/"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        /
+      </button>
+      <button
+        aria-label="7"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        7
+      </button>
+      <button
+        aria-label="8"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        8
+      </button>
+      <button
+        aria-label="9"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        9
+      </button>
+      <button
+        aria-label="*"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        *
+      </button>
+      <button
+        aria-label="4"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        4
+      </button>
+      <button
+        aria-label="5"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        5
+      </button>
+      <button
+        aria-label="6"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        6
+      </button>
+      <button
+        aria-label="-"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        -
+      </button>
+      <button
+        aria-label="1"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        1
+      </button>
+      <button
+        aria-label="2"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        2
+      </button>
+      <button
+        aria-label="3"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        3
+      </button>
+      <button
+        aria-label="+"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        +
+      </button>
+      <button
+        aria-label="0"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        0
+      </button>
+      <button
+        aria-label="Decimal point"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        .
+      </button>
+      <button
+        aria-label="Square root"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        √
+      </button>
+      <button
+        aria-label="Equals"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-equals)] hover:bg-[var(--calc-btn-equals-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        =
+      </button>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`App snapshots > basic state > renders with an error 1`] = `
+<div
+  class="h-screen w-full flex items-center justify-center bg-[var(--calc-bg)] sm:min-h-screen sm:p-4"
+>
+  <div
+    class="w-full sm:max-w-md flex flex-col justify-center"
+  >
+    <div
+      class="w-full mb-4"
+    >
+      <div
+        class="bg-[var(--calc-display)] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
+      >
+        <div
+          class="text-right font-bold text-[var(--calc-text)] break-all leading-tight text-2xl"
+        >
+          division by zero
+        </div>
+      </div>
+    </div>
+    <div
+      class="grid grid-cols-4 gap-2 w-full"
+    >
+      <button
+        aria-label="Clear"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-clear)] hover:bg-[var(--calc-btn-clear-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        C
+      </button>
+      <button
+        aria-label="Negative"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        ±
+      </button>
+      <button
+        aria-label="%"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        %
+      </button>
+      <button
+        aria-label="/"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        /
+      </button>
+      <button
+        aria-label="7"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        7
+      </button>
+      <button
+        aria-label="8"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        8
+      </button>
+      <button
+        aria-label="9"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        9
+      </button>
+      <button
+        aria-label="*"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        *
+      </button>
+      <button
+        aria-label="4"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        4
+      </button>
+      <button
+        aria-label="5"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        5
+      </button>
+      <button
+        aria-label="6"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        6
+      </button>
+      <button
+        aria-label="-"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        -
+      </button>
+      <button
+        aria-label="1"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        1
+      </button>
+      <button
+        aria-label="2"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        2
+      </button>
+      <button
+        aria-label="3"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        3
+      </button>
+      <button
+        aria-label="+"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        +
+      </button>
+      <button
+        aria-label="0"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        0
+      </button>
+      <button
+        aria-label="Decimal point"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        .
+      </button>
+      <button
+        aria-label="Square root"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        √
+      </button>
+      <button
+        aria-label="Equals"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-equals)] hover:bg-[var(--calc-btn-equals-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        =
+      </button>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`App snapshots > basic state > renders with an expression in progress 1`] = `
+<div
+  class="h-screen w-full flex items-center justify-center bg-[var(--calc-bg)] sm:min-h-screen sm:p-4"
+>
+  <div
+    class="w-full sm:max-w-md flex flex-col justify-center"
+  >
+    <div
+      class="w-full mb-4"
+    >
+      <div
+        class="bg-[var(--calc-display)] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
+      >
+        <div
+          class="text-[var(--calc-text-secondary)] text-sm text-right mb-1 truncate"
+        >
+          10 add
+        </div>
+        <div
+          class="text-right font-bold text-[var(--calc-text)] break-all leading-tight text-4xl"
+        >
+          5
+        </div>
+      </div>
+    </div>
+    <div
+      class="grid grid-cols-4 gap-2 w-full"
+    >
+      <button
+        aria-label="Clear"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-clear)] hover:bg-[var(--calc-btn-clear-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        C
+      </button>
+      <button
+        aria-label="Negative"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        ±
+      </button>
+      <button
+        aria-label="%"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        %
+      </button>
+      <button
+        aria-label="/"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        /
+      </button>
+      <button
+        aria-label="7"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        7
+      </button>
+      <button
+        aria-label="8"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        8
+      </button>
+      <button
+        aria-label="9"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        9
+      </button>
+      <button
+        aria-label="*"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        *
+      </button>
+      <button
+        aria-label="4"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        4
+      </button>
+      <button
+        aria-label="5"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        5
+      </button>
+      <button
+        aria-label="6"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        6
+      </button>
+      <button
+        aria-label="-"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        -
+      </button>
+      <button
+        aria-label="1"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        1
+      </button>
+      <button
+        aria-label="2"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        2
+      </button>
+      <button
+        aria-label="3"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        3
+      </button>
+      <button
+        aria-label="+"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        +
+      </button>
+      <button
+        aria-label="0"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        0
+      </button>
+      <button
+        aria-label="Decimal point"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn)] hover:bg-[var(--calc-btn-hover)] text-[var(--calc-text)]"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        .
+      </button>
+      <button
+        aria-label="Square root"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-operator)] hover:bg-[var(--calc-btn-operator-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        √
+      </button>
+      <button
+        aria-label="Equals"
+        class="rounded-xl font-semibold text-xl transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 select-none active:scale-95 bg-[var(--calc-btn-equals)] hover:bg-[var(--calc-btn-equals-hover)] text-white"
+        style="aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;"
+      >
+        =
+      </button>
+    </div>
+  </div>
+</div>
+`;
