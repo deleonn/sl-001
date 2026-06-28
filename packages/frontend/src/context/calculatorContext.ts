@@ -23,7 +23,7 @@ function calculatorReducer(state: CalculatorState, action: CalculatorAction): Ca
       if (state.waitingForOperand2 || (state.display === '0' && action.digit !== '-')) {
         return { ...state, display: action.digit, waitingForOperand2: false }
       }
-      return { ...state, display: state.display + action.digit }
+      return { ...state, display: state.display.slice(0, 19) + action.digit }
     }
 
     case 'INPUT_DECIMAL': {
@@ -33,7 +33,7 @@ function calculatorReducer(state: CalculatorState, action: CalculatorAction): Ca
       if (state.display.includes('.')) {
         return state
       }
-      return { ...state, display: state.display + '.' }
+      return { ...state, display: state.display.slice(0, 19) + '.' }
     }
 
     case 'INPUT_OPERATOR': {
@@ -100,10 +100,10 @@ function calculatorReducer(state: CalculatorState, action: CalculatorAction): Ca
 
 function useCalculator() {
   const [state, dispatch] = useReducer(calculatorReducer, initialState)
-  const stateRef = useRef(state)
+  const dispatchRef = useRef(dispatch)
 
-  // Keep ref in sync so async callbacks always see latest state
-  stateRef.current = state
+  // Keep dispatch ref current so async callbacks always have a live reference
+  dispatchRef.current = dispatch
 
   const inputDigit = useCallback((digit: string) => {
     dispatch({ type: 'INPUT_DIGIT', digit })
@@ -113,15 +113,13 @@ function useCalculator() {
     dispatch({ type: 'INPUT_DECIMAL' })
   }, [])
 
-  const executeUnaryOperation = useCallback(async (operation: Operation) => {
-    const current = stateRef.current
-    const value = current.display === '' ? current.operand1 : current.display
-    if (!value) return
+  const executeUnaryOperation = useCallback(async (operation: Operation, currentValue: string) => {
+    if (!currentValue) return
 
     try {
       const response = await calculate({
         operation,
-        operands: [parseFloat(value)],
+        operands: [parseFloat(currentValue)],
       })
       dispatch({ type: 'SET_RESULT', result: String(response.result) })
     } catch {
@@ -129,11 +127,9 @@ function useCalculator() {
     }
   }, [])
 
-  const divideBy100 = useCallback(() => {
-    const current = stateRef.current
-    const value = current.display === '' ? current.operand1 : current.display
-    if (!value) return
-    const num = parseFloat(value)
+  const divideBy100 = useCallback((currentValue: string) => {
+    if (!currentValue) return
+    const num = parseFloat(currentValue)
     if (isNaN(num)) return
     const result = String(num / 100)
     dispatch({ type: 'SET_RESULT', result })
@@ -141,35 +137,34 @@ function useCalculator() {
 
   const inputOperator = useCallback(async (operation: Operation) => {
     if (operation === 'percentage') {
-      divideBy100()
+      divideBy100(state.display || state.operand1)
       return
     }
     if (SINGLE_OPERAND_OPS.has(operation)) {
       dispatch({ type: 'INPUT_OPERATOR', operation })
-      await executeUnaryOperation(operation)
+      await executeUnaryOperation(operation, state.display || state.operand1)
       return
     }
     dispatch({ type: 'INPUT_OPERATOR', operation })
-  }, [executeUnaryOperation, divideBy100])
+  }, [executeUnaryOperation, divideBy100, state.display, state.operand1])
 
   const inputClear = useCallback(() => {
     dispatch({ type: 'INPUT_CLEAR' })
   }, [])
 
   const calculateResult = useCallback(async () => {
-    const current = stateRef.current
-    if (!current.operand1 || !current.display) return
+    if (!state.operand1 || !state.display) return
 
     try {
       const response = await calculate({
-        operation: current.operation ?? 'add',
-        operands: [parseFloat(current.operand1), parseFloat(current.display)],
+        operation: state.operation ?? 'add',
+        operands: [parseFloat(state.operand1), parseFloat(state.display)],
       })
       dispatch({ type: 'SET_RESULT', result: String(response.result) })
     } catch {
       dispatch({ type: 'SET_ERROR', error: 'Calculation failed' })
     }
-  }, [])
+  }, [state.operand1, state.display, state.operation])
 
   return { state, dispatch, inputDigit, inputDecimal, inputOperator, inputClear, calculateResult }
 }

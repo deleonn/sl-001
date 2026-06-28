@@ -3,18 +3,12 @@ package handler
 import (
 	"errors"
 	"net/http"
-	"strings"
 
 	"backend/internal/model"
 	"backend/internal/service"
 
 	"github.com/gin-gonic/gin"
 )
-
-// contains checks if s contains substr.
-func contains(s, substr string) bool {
-	return strings.Contains(s, substr)
-}
 
 // CalculateHandler handles POST /api/v1/calculate requests.
 //
@@ -31,29 +25,30 @@ func CalculateHandler(c *gin.Context) {
 	var req model.CalculateRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, model.ErrorResponse{
-			Error: "invalid request body: " + err.Error(),
+			Error: "The request body is missing required fields.",
 			Code:  "INVALID_REQUEST",
 		})
 		return
 	}
 
 	if err := req.Validate(); err != nil {
-		code := validationErrorCode(err)
+		var validationErr *model.ValidationError
+		if errors.As(err, &validationErr) {
+			c.JSON(http.StatusBadRequest, model.ErrorResponse{
+				Error: validationErr.Message,
+				Code:  validationErr.Code,
+			})
+			return
+		}
 		c.JSON(http.StatusBadRequest, model.ErrorResponse{
-			Error: err.Error(),
-			Code:  code,
+			Error: "The request contains invalid values.",
+			Code:  "VALIDATION_ERROR",
 		})
 		return
 	}
 
 	precision := req.DefaultPrecision()
-	var a, b float64
-	if len(req.Operands) >= 2 {
-		a, b = req.Operands[0], req.Operands[1]
-	} else {
-		a = req.Operands[0]
-	}
-	result, err := service.Execute(req.Operation, a, b, precision)
+	result, err := service.Execute(req.Operation, req.Operands, precision)
 	if err != nil {
 		code := serviceErrorCode(err)
 		c.JSON(http.StatusBadRequest, model.ErrorResponse{
@@ -80,24 +75,6 @@ func CalculateHandler(c *gin.Context) {
 // @Router       /api/v1/health [get]
 func HealthHandler(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"status": "ok"})
-}
-
-// validationErrorCode maps validation errors to machine-readable error codes.
-func validationErrorCode(err error) string {
-	msg := err.Error()
-	if contains(msg, "invalid operation") {
-		return "INVALID_OPERATION"
-	}
-	if contains(msg, "requires") {
-		return "WRONG_OPERAND_COUNT"
-	}
-	if contains(msg, "precision") {
-		return "INVALID_PRECISION"
-	}
-	if contains(msg, "not a valid number") {
-		return "INVALID_OPERAND"
-	}
-	return "VALIDATION_ERROR"
 }
 
 // serviceErrorCode maps service-layer errors to machine-readable error codes.

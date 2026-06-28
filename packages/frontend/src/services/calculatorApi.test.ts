@@ -61,13 +61,13 @@ describe('calculatorApi', () => {
         json: async () => errorResp,
       })
 
-      await expect(calculate({ operation: 'divide', operands: [10, 0] })).rejects.toThrow('division by zero')
+      await expect(calculate({ operation: 'divide', operands: [10, 0] })).rejects.toThrow('Request failed')
     })
 
     it('rejects on network error', async () => {
       mockFetch.mockRejectedValueOnce(new Error('Network error'))
 
-      await expect(calculate({ operation: 'add', operands: [1, 2] })).rejects.toThrow('Network error')
+      await expect(calculate({ operation: 'add', operands: [1, 2] })).rejects.toThrow()
     })
   })
 

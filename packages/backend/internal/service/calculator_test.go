@@ -2,6 +2,7 @@ package service
 
 import (
 	"math"
+	"strings"
 	"testing"
 )
 
@@ -159,7 +160,7 @@ func TestSqrt(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := Sqrt(tt.a, 0, tt.precision)
+			got, err := Sqrt(tt.a, tt.precision)
 			if err != nil {
 				t.Fatalf("Sqrt(%v) returned unexpected error: %v", tt.a, err)
 			}
@@ -170,7 +171,7 @@ func TestSqrt(t *testing.T) {
 	}
 
 	// Negative sqrt should error.
-	_, err := Sqrt(-1, 0, 2)
+	_, err := Sqrt(-1, 2)
 	if err == nil {
 		t.Error("Sqrt(-1) expected error, got nil")
 	}
@@ -231,26 +232,26 @@ func TestExecute(t *testing.T) {
 	tests := []struct {
 		name      string
 		operation string
-		a, b      float64
+		operands  []float64
 		precision int
 		want      float64
 		wantErr   bool
 	}{
-		{"add", "add", 10, 5, 2, 15, false},
-		{"subtract", "subtract", 10, 5, 2, 5, false},
-		{"multiply", "multiply", 10, 5, 2, 50, false},
-		{"divide", "divide", 10, 5, 2, 2, false},
-		{"power", "power", 2, 10, 2, 1024, false},
-		{"sqrt", "sqrt", 144, 0, 2, 12, false},
-		{"percentage", "percentage", 50, 20, 2, 10, false},
-		{"division by zero", "divide", 10, 0, 2, 0, true},
-		{"negative sqrt", "sqrt", -1, 0, 2, 0, true},
-		{"unknown operation", "mod", 10, 5, 2, 0, true},
+		{"add", "add", []float64{10, 5}, 2, 15, false},
+		{"subtract", "subtract", []float64{10, 5}, 2, 5, false},
+		{"multiply", "multiply", []float64{10, 5}, 2, 50, false},
+		{"divide", "divide", []float64{10, 5}, 2, 2, false},
+		{"power", "power", []float64{2, 10}, 2, 1024, false},
+		{"sqrt", "sqrt", []float64{144}, 2, 12, false},
+		{"percentage", "percentage", []float64{50, 20}, 2, 10, false},
+		{"division by zero", "divide", []float64{10, 0}, 2, 0, true},
+		{"negative sqrt", "sqrt", []float64{-1}, 2, 0, true},
+		{"unknown operation", "mod", []float64{10, 5}, 2, 0, true},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := Execute(tt.operation, tt.a, tt.b, tt.precision)
+			got, err := Execute(tt.operation, tt.operands, tt.precision)
 			if tt.wantErr {
 				if err == nil {
 					t.Errorf("Execute(%q) expected error, got nil", tt.operation)
@@ -269,31 +270,31 @@ func TestExecute(t *testing.T) {
 
 // TestExecute_DivisionByZero_ErrorCode verifies the error message for division by zero.
 func TestExecute_DivisionByZero_ErrorCode(t *testing.T) {
-	_, err := Execute("divide", 10, 0, 2)
+	_, err := Execute("divide", []float64{10, 0}, 2)
 	if err == nil {
 		t.Fatal("expected error for division by zero")
 	}
 	wantSub := "division by zero"
-	if !contains(err.Error(), wantSub) {
+	if !strings.Contains(err.Error(), wantSub) {
 		t.Errorf("error = %q, want to contain %q", err.Error(), wantSub)
 	}
 }
 
 // TestExecute_NegativeSqrt_ErrorCode verifies the error message for negative sqrt.
 func TestExecute_NegativeSqrt_ErrorCode(t *testing.T) {
-	_, err := Execute("sqrt", -1, 0, 2)
+	_, err := Execute("sqrt", []float64{-1}, 2)
 	if err == nil {
 		t.Fatal("expected error for negative sqrt")
 	}
 	wantSub := "square root of negative"
-	if !contains(err.Error(), wantSub) {
+	if !strings.Contains(err.Error(), wantSub) {
 		t.Errorf("error = %q, want to contain %q", err.Error(), wantSub)
 	}
 }
 
 // TestExecute_Overflow handles extreme values.
 func TestExecute_Overflow(t *testing.T) {
-	_, err := Execute("multiply", 1e308, 1e308, 2)
+	_, err := Execute("multiply", []float64{1e308, 1e308}, 2)
 	if err == nil {
 		t.Error("expected overflow error for extreme multiplication")
 	}
@@ -301,7 +302,7 @@ func TestExecute_Overflow(t *testing.T) {
 
 // TestExecute_Precision verifies precision rounding in Execute.
 func TestExecute_Precision(t *testing.T) {
-	got, err := Execute("divide", 1, 3, 4)
+	got, err := Execute("divide", []float64{1, 3}, 4)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -312,7 +313,7 @@ func TestExecute_Precision(t *testing.T) {
 
 // TestSqrt_Zero verifies sqrt(0) = 0.
 func TestSqrt_Zero(t *testing.T) {
-	got, err := Sqrt(0, 0, 2)
+	got, err := Sqrt(0, 2)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -352,7 +353,7 @@ func TestRoundToPrecision_Midpoint(t *testing.T) {
 
 // TestExecute_SqrtPrecision verifies precision applies to sqrt.
 func TestExecute_SqrtPrecision(t *testing.T) {
-	got, err := Execute("sqrt", 2, 0, 4)
+	got, err := Execute("sqrt", []float64{2}, 4)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -364,7 +365,7 @@ func TestExecute_SqrtPrecision(t *testing.T) {
 
 // TestExecute_PercentageZero verifies 0% of any value is 0.
 func TestExecute_PercentageZero(t *testing.T) {
-	got, err := Execute("percentage", 100, 0, 2)
+	got, err := Execute("percentage", []float64{100, 0}, 2)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -441,7 +442,7 @@ func TestAdd_Floats(t *testing.T) {
 
 // TestSqrt_LargeNumber verifies sqrt of large numbers.
 func TestSqrt_LargeNumber(t *testing.T) {
-	got, err := Sqrt(1e12, 0, 2)
+	got, err := Sqrt(1e12, 2)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -474,7 +475,7 @@ func TestPercentage_Negative(t *testing.T) {
 
 // TestExecute_MultiplyOverflow verifies overflow detection.
 func TestExecute_MultiplyOverflow(t *testing.T) {
-	_, err := Execute("multiply", math.MaxFloat64, 2, 2)
+	_, err := Execute("multiply", []float64{math.MaxFloat64, 2}, 2)
 	if err == nil {
 		t.Error("expected overflow error")
 	}
@@ -482,24 +483,11 @@ func TestExecute_MultiplyOverflow(t *testing.T) {
 
 // TestExecute_DivideBySmall verifies large result from dividing by tiny number.
 func TestExecute_DivideBySmall(t *testing.T) {
-	got, err := Execute("divide", 1, 1e-308, 2)
+	got, err := Execute("divide", []float64{1, 1e-308}, 2)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	if got != 1e308 {
 		t.Errorf("Execute(\"divide\", 1, 1e-308) = %v, want 1e308", got)
 	}
-}
-
-func contains(s, substr string) bool {
-	return len(s) >= len(substr) && indexOf(s, substr) >= 0
-}
-
-func indexOf(s, substr string) int {
-	for i := 0; i <= len(s)-len(substr); i++ {
-		if s[i:i+len(substr)] == substr {
-			return i
-		}
-	}
-	return -1
 }

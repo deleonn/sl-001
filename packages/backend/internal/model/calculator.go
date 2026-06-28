@@ -1,11 +1,35 @@
 package model
 
 import (
-	"errors"
 	"fmt"
 	"math"
 	"strings"
 )
+
+// ValidationError codes.
+const (
+	ErrInvalidOperation   = "INVALID_OPERATION"
+	ErrWrongOperandCount  = "WRONG_OPERAND_COUNT"
+	ErrInvalidPrecision   = "INVALID_PRECISION"
+	ErrInvalidOperand     = "INVALID_OPERAND"
+)
+
+// ValidationError represents a typed validation error from request validation.
+type ValidationError struct {
+	Code    string
+	Message string
+}
+
+func (e *ValidationError) Error() string { return e.Message }
+
+// Is implements error comparison for errors.Is.
+func (e *ValidationError) Is(target error) bool {
+	t, ok := target.(*ValidationError)
+	if !ok {
+		return false
+	}
+	return e.Code == t.Code
+}
 
 // Operation constants.
 const (
@@ -59,25 +83,38 @@ type CalculateRequest struct {
 // Validate checks the request for business-level validation beyond struct tags.
 func (r *CalculateRequest) Validate() error {
 	if r.Operation == "" {
-		return errors.New("operation is required")
+		return &ValidationError{Code: ErrInvalidOperation, Message: "operation is required"}
 	}
 
 	if !validOperations[r.Operation] {
-		return fmt.Errorf("invalid operation: %q. must be one of: %s", r.Operation, strings.Join(operationalList(), ", "))
+		return &ValidationError{
+			Code:    ErrInvalidOperation,
+			Message: fmt.Sprintf("invalid operation: %q. must be one of: %s", r.Operation, strings.Join(operationalList(), ", ")),
+		}
 	}
 
 	required := RequiredOperandCount(r.Operation)
 	if len(r.Operands) != required {
-		return fmt.Errorf("operation %q requires %d operand(s), got %d", r.Operation, required, len(r.Operands))
+		return &ValidationError{
+			Code:    ErrWrongOperandCount,
+			Message: fmt.Sprintf("operation %q requires %d operand(s), got %d", r.Operation, required, len(r.Operands)),
+		}
 	}
 
 	if r.Precision != nil && *r.Precision < 0 {
-		return errors.New("precision must be non-negative")
+		return &ValidationError{Code: ErrInvalidPrecision, Message: "precision must be non-negative"}
+	}
+
+	if r.Precision != nil && *r.Precision > 15 {
+		return &ValidationError{Code: ErrInvalidPrecision, Message: "precision must not exceed 15"}
 	}
 
 	for _, v := range r.Operands {
 		if math.IsNaN(v) || math.IsInf(v, 0) {
-			return fmt.Errorf("operand %v is not a valid number", v)
+			return &ValidationError{
+				Code:    ErrInvalidOperand,
+				Message: fmt.Sprintf("operand %v is not a valid number", v),
+			}
 		}
 	}
 

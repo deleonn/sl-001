@@ -11,12 +11,17 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"time"
 
 	"backend/docs"
 	_ "backend/docs"
 	"backend/internal/handler"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
+	"github.com/ulule/limiter/v3"
+	limitergin "github.com/ulule/limiter/v3/drivers/middleware/gin"
+	"github.com/ulule/limiter/v3/drivers/store/memory"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
 )
@@ -33,6 +38,34 @@ func main() {
 	}
 
 	r := gin.Default()
+	r.MaxMultipartMemory = 8 << 20 // 8 MB
+
+	// CORS middleware — allow development origins, restrict in production
+	r.Use(cors.New(cors.Config{
+		AllowOrigins:     []string{"*"},
+		AllowMethods:     []string{"GET", "POST", "OPTIONS"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Accept"},
+		ExposeHeaders:    []string{"Content-Length"},
+		AllowCredentials: false,
+		MaxAge:           12 * time.Hour,
+	}))
+
+	// Security headers middleware
+	r.Use(func(c *gin.Context) {
+		c.Header("X-Content-Type-Options", "nosniff")
+		c.Header("X-Frame-Options", "DENY")
+		c.Header("Cache-Control", "no-cache, no-store, must-revalidate")
+		c.Next()
+	})
+
+	// Rate limiting on the calculate endpoint
+	rate, err := limiter.NewRateFromFormatted("50-R1-m")
+	if err != nil {
+		log.Fatalf("Failed to create rate limiter: %v", err)
+	}
+	store := memory.NewStore()
+	limiterInstance := limiter.New(store, rate)
+	rateMiddleware := limitergin.NewMiddleware(limiterInstance)
 
 	// Health check endpoint
 	r.GET("/api/v1/health", handler.HealthHandler)
@@ -40,12 +73,14 @@ func main() {
 	// Calculator endpoints
 	v1 := r.Group("/api/v1")
 	{
-		v1.POST("/calculate", handler.CalculateHandler)
+		v1.POST("/calculate", rateMiddleware, handler.CalculateHandler)
 	}
 
-	// Swagger docs
-	docs.SwaggerInfo.BasePath = "/api/v1"
-	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler, ginSwagger.URL("/swagger/doc.json")))
+	// Swagger docs — only in non-production environments
+	if os.Getenv("APP_ENV") != "production" {
+		docs.SwaggerInfo.BasePath = "/api/v1"
+		r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler, ginSwagger.URL("/swagger/doc.json")))
+	}
 
 	addr := fmt.Sprintf("0.0.0.0:%s", port)
 	log.Printf("Starting calculator API server on %s", addr)

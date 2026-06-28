@@ -5,7 +5,7 @@ exports[`App snapshots > basic state > renders calculator with initial state 1`]
   class="h-screen w-full flex items-center justify-center bg-[var(--calc-bg)] sm:min-h-screen sm:p-4"
 >
   <div
-    class="w-full sm:max-w-md flex flex-col justify-center"
+    class="w-full sm:max-w-md px-4 sm:px-0 flex flex-col justify-center"
   >
     <div
       class="w-full mb-4"
@@ -173,7 +173,7 @@ exports[`App snapshots > basic state > renders with a number displayed 1`] = `
   class="h-screen w-full flex items-center justify-center bg-[var(--calc-bg)] sm:min-h-screen sm:p-4"
 >
   <div
-    class="w-full sm:max-w-md flex flex-col justify-center"
+    class="w-full sm:max-w-md px-4 sm:px-0 flex flex-col justify-center"
   >
     <div
       class="w-full mb-4"
@@ -341,7 +341,7 @@ exports[`App snapshots > basic state > renders with a result displayed 1`] = `
   class="h-screen w-full flex items-center justify-center bg-[var(--calc-bg)] sm:min-h-screen sm:p-4"
 >
   <div
-    class="w-full sm:max-w-md flex flex-col justify-center"
+    class="w-full sm:max-w-md px-4 sm:px-0 flex flex-col justify-center"
   >
     <div
       class="w-full mb-4"
@@ -509,7 +509,7 @@ exports[`App snapshots > basic state > renders with an error 1`] = `
   class="h-screen w-full flex items-center justify-center bg-[var(--calc-bg)] sm:min-h-screen sm:p-4"
 >
   <div
-    class="w-full sm:max-w-md flex flex-col justify-center"
+    class="w-full sm:max-w-md px-4 sm:px-0 flex flex-col justify-center"
   >
     <div
       class="w-full mb-4"
@@ -677,7 +677,7 @@ exports[`App snapshots > basic state > renders with an expression in progress 1`
   class="h-screen w-full flex items-center justify-center bg-[var(--calc-bg)] sm:min-h-screen sm:p-4"
 >
   <div
-    class="w-full sm:max-w-md flex flex-col justify-center"
+    class="w-full sm:max-w-md px-4 sm:px-0 flex flex-col justify-center"
   >
     <div
       class="w-full mb-4"

@@ -13,7 +13,7 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
       error: 'Unknown error',
       code: 'UNKNOWN',
     }))
-    throw new Error(error.error)
+    throw Object.assign(new Error('Request failed'), { responseError: error.error, responseCode: error.code })
   }
 
   return response.json() as Promise<T>

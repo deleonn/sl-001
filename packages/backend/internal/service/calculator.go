@@ -75,7 +75,7 @@ func Power(a, b float64, precision int) (float64, error) {
 }
 
 // Sqrt returns the square root of a rounded to the given precision.
-func Sqrt(a float64, _ float64, precision int) (float64, error) {
+func Sqrt(a float64, precision int) (float64, error) {
 	if a < 0 {
 		return 0, fmt.Errorf("%w: %v", ErrNegativeSqrt, a)
 	}
@@ -94,22 +94,22 @@ func Percentage(a, b float64, precision int) (float64, error) {
 }
 
 // Execute dispatches to the appropriate operation based on the operation name.
-func Execute(operation string, a, b float64, precision int) (float64, error) {
+func Execute(operation string, operands []float64, precision int) (float64, error) {
 	switch operation {
 	case "add":
-		return Add(a, b, precision)
+		return Add(operands[0], operands[1], precision)
 	case "subtract":
-		return Subtract(a, b, precision)
+		return Subtract(operands[0], operands[1], precision)
 	case "multiply":
-		return Multiply(a, b, precision)
+		return Multiply(operands[0], operands[1], precision)
 	case "divide":
-		return Divide(a, b, precision)
+		return Divide(operands[0], operands[1], precision)
 	case "power":
-		return Power(a, b, precision)
+		return Power(operands[0], operands[1], precision)
 	case "sqrt":
-		return Sqrt(a, b, precision)
+		return Sqrt(operands[0], precision)
 	case "percentage":
-		return Percentage(a, b, precision)
+		return Percentage(operands[0], operands[1], precision)
 	default:
 		return 0, fmt.Errorf("unknown operation: %s", operation)
 	}

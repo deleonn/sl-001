@@ -142,8 +142,8 @@ func TestCalculateHandler_InvalidOperation(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil {
 		t.Fatalf("failed to parse error response: %v", err)
 	}
-	if resp.Code == "" {
-		t.Error("ErrorResponse.Code should not be empty")
+	if resp.Code != "INVALID_OPERATION" {
+		t.Errorf("ErrorResponse.Code = %q, want %q", resp.Code, "INVALID_OPERATION")
 	}
 }
 
@@ -309,8 +309,8 @@ func TestCalculateHandler_UnknownOperation(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil {
 		t.Fatalf("failed to parse error response: %v", err)
 	}
-	if !strings.Contains(resp.Error, "invalid operation") {
-		t.Errorf("error = %q, want to contain 'invalid operation'", resp.Error)
+	if resp.Code != "INVALID_OPERATION" {
+		t.Errorf("ErrorResponse.Code = %q, want %q", resp.Code, "INVALID_OPERATION")
 	}
 }
 

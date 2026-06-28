@@ -1,6 +1,7 @@
 package model
 
 import (
+	"errors"
 	"math"
 	"strings"
 	"testing"
@@ -38,18 +39,21 @@ func TestCalculateRequest_Validate(t *testing.T) {
 		req     CalculateRequest
 		wantErr bool
 		errSub  string
+		errCode string
 	}{
 		{
 			name:    "missing operation",
 			req:     CalculateRequest{Operands: []float64{1, 2}},
 			wantErr: true,
 			errSub:  "required",
+			errCode: ErrInvalidOperation,
 		},
 		{
 			name:    "invalid operation",
 			req:     CalculateRequest{Operation: "mod", Operands: []float64{1, 2}},
 			wantErr: true,
 			errSub:  "invalid operation",
+			errCode: ErrInvalidOperation,
 		},
 		{
 			name:    "valid add",
@@ -91,30 +95,42 @@ func TestCalculateRequest_Validate(t *testing.T) {
 			req:     CalculateRequest{Operation: OpAdd, Operands: []float64{10}},
 			wantErr: true,
 			errSub:  "requires 2 operand",
+			errCode: ErrWrongOperandCount,
 		},
 		{
 			name:    "add with wrong operand count (3)",
 			req:     CalculateRequest{Operation: OpAdd, Operands: []float64{10, 5, 1}},
 			wantErr: true,
 			errSub:  "requires 2 operand",
+			errCode: ErrWrongOperandCount,
 		},
 		{
 			name:    "sqrt with wrong operand count (2)",
 			req:     CalculateRequest{Operation: OpSqrt, Operands: []float64{144, 0}},
 			wantErr: true,
 			errSub:  "requires 1 operand",
+			errCode: ErrWrongOperandCount,
 		},
 		{
 			name:    "sqrt with no operands",
 			req:     CalculateRequest{Operation: OpSqrt, Operands: []float64{}},
 			wantErr: true,
 			errSub:  "requires 1 operand",
+			errCode: ErrWrongOperandCount,
 		},
 		{
 			name:    "negative precision",
 			req:     CalculateRequest{Operation: OpAdd, Operands: []float64{10, 5}, Precision: ptrInt(-1)},
 			wantErr: true,
 			errSub:  "non-negative",
+			errCode: ErrInvalidPrecision,
+		},
+		{
+			name:    "precision exceeds maximum",
+			req:     CalculateRequest{Operation: OpAdd, Operands: []float64{10, 5}, Precision: ptrInt(20)},
+			wantErr: true,
+			errSub:  "exceed",
+			errCode: ErrInvalidPrecision,
 		},
 		{
 			name:    "zero precision",
@@ -136,18 +152,21 @@ func TestCalculateRequest_Validate(t *testing.T) {
 			req:     CalculateRequest{Operation: OpAdd, Operands: []float64{10, math.NaN()}},
 			wantErr: true,
 			errSub:  "not a valid number",
+			errCode: ErrInvalidOperand,
 		},
 		{
 			name:    "Inf operand positive",
 			req:     CalculateRequest{Operation: OpAdd, Operands: []float64{10, math.Inf(1)}},
 			wantErr: true,
 			errSub:  "not a valid number",
+			errCode: ErrInvalidOperand,
 		},
 		{
 			name:    "Inf operand negative",
 			req:     CalculateRequest{Operation: OpAdd, Operands: []float64{math.Inf(-1), 5}},
 			wantErr: true,
 			errSub:  "not a valid number",
+			errCode: ErrInvalidOperand,
 		},
 	}
 
@@ -161,6 +180,14 @@ func TestCalculateRequest_Validate(t *testing.T) {
 				}
 				if !strings.Contains(err.Error(), tt.errSub) {
 					t.Errorf("Validate() error = %q, want to contain %q", err.Error(), tt.errSub)
+				}
+				if tt.errCode != "" {
+					var validationErr *ValidationError
+					if !errors.As(err, &validationErr) {
+						t.Errorf("Validate() error should be a *ValidationError, got %T", err)
+					} else if validationErr.Code != tt.errCode {
+						t.Errorf("ValidationError.Code = %q, want %q", validationErr.Code, tt.errCode)
+					}
 				}
 			} else {
 				if err != nil {
