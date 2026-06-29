@@ -1,25 +1,30 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import ButtonGrid from './ButtonGrid'
+import ButtonGrid from '../packages/buttons/ButtonGrid'
+import type { ButtonGridProps } from '../packages/buttons/types'
 
-describe('ButtonGrid', () => {
-  const mockHandlers = {
+function renderButtonGrid(overrides?: Partial<ButtonGridProps>) {
+  const handlers: ButtonGridProps = {
     onDigit: vi.fn(),
     onDecimal: vi.fn(),
     onOperator: vi.fn(),
     onEquals: vi.fn(),
     onClear: vi.fn(),
+    ...overrides,
   }
+  return { ...render(<ButtonGrid {...handlers} />), handlers }
+}
 
+describe('ButtonGrid (legacy)', () => {
   it('renders all number buttons 0-9', () => {
-    render(<ButtonGrid {...mockHandlers} />)
+    renderButtonGrid()
     for (let i = 0; i <= 9; i++) {
       expect(screen.getByLabelText(String(i))).toBeInTheDocument()
     }
   })
 
   it('renders operator buttons', () => {
-    render(<ButtonGrid {...mockHandlers} />)
+    renderButtonGrid()
     expect(screen.getByLabelText('+')).toBeInTheDocument()
     expect(screen.getByLabelText('-')).toBeInTheDocument()
     expect(screen.getByLabelText('*')).toBeInTheDocument()
@@ -27,38 +32,38 @@ describe('ButtonGrid', () => {
   })
 
   it('renders special operation buttons', () => {
-    render(<ButtonGrid {...mockHandlers} />)
+    renderButtonGrid()
     expect(screen.getByLabelText('Square root')).toBeInTheDocument()
     expect(screen.getByLabelText('%')).toBeInTheDocument()
   })
 
   it('calls onDigit when a number button is clicked', () => {
-    render(<ButtonGrid {...mockHandlers} />)
+    const { handlers } = renderButtonGrid()
     fireEvent.click(screen.getByLabelText('5'))
-    expect(mockHandlers.onDigit).toHaveBeenCalledWith('5')
+    expect(handlers.onDigit).toHaveBeenCalledWith('5')
   })
 
   it('calls onDecimal when decimal button is clicked', () => {
-    render(<ButtonGrid {...mockHandlers} />)
+    const { handlers } = renderButtonGrid()
     fireEvent.click(screen.getByLabelText('Decimal point'))
-    expect(mockHandlers.onDecimal).toHaveBeenCalled()
+    expect(handlers.onDecimal).toHaveBeenCalled()
   })
 
   it('calls onOperator when an operator is clicked', () => {
-    render(<ButtonGrid {...mockHandlers} />)
+    const { handlers } = renderButtonGrid()
     fireEvent.click(screen.getByLabelText('+'))
-    expect(mockHandlers.onOperator).toHaveBeenCalledWith('add')
+    expect(handlers.onOperator).toHaveBeenCalledWith('add')
   })
 
   it('calls onEquals when equals button is clicked', () => {
-    render(<ButtonGrid {...mockHandlers} />)
+    const { handlers } = renderButtonGrid()
     fireEvent.click(screen.getByLabelText('Equals'))
-    expect(mockHandlers.onEquals).toHaveBeenCalled()
+    expect(handlers.onEquals).toHaveBeenCalled()
   })
 
   it('calls onClear when clear button is clicked', () => {
-    render(<ButtonGrid {...mockHandlers} />)
+    const { handlers } = renderButtonGrid()
     fireEvent.click(screen.getByLabelText('Clear'))
-    expect(mockHandlers.onClear).toHaveBeenCalled()
+    expect(handlers.onClear).toHaveBeenCalled()
   })
 })

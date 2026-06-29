@@ -14,35 +14,35 @@ describe('calculatorApi', () => {
     it('sends a POST request to the correct endpoint', async () => {
       mockFetch.mockResolvedValueOnce({
         ok: true,
-        json: async () => ({ result: 15, operation: 'add', operands: [10, 5] }),
+        json: async () => ({ result: 15, operands: [10, 5] }),
       })
 
       await calculate({ operation: 'add', operands: [10, 5] })
 
-      expect(mockFetch).toHaveBeenCalledWith('/api/v1/calculate', {
+      expect(mockFetch).toHaveBeenCalledWith('/api/v1/add', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ operation: 'add', operands: [10, 5], precision: 2 }),
+        body: JSON.stringify({ operands: [10, 5], precision: 2 }),
       })
     })
 
     it('sends with custom precision when provided', async () => {
       mockFetch.mockResolvedValueOnce({
         ok: true,
-        json: async () => ({ result: 0.3333, operation: 'divide', operands: [1, 3] }),
+        json: async () => ({ result: 0.3333, operands: [1, 3] }),
       })
 
       await calculate({ operation: 'divide', operands: [1, 3], precision: 4 })
 
-      expect(mockFetch).toHaveBeenCalledWith('/api/v1/calculate', {
+      expect(mockFetch).toHaveBeenCalledWith('/api/v1/divide', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ operation: 'divide', operands: [1, 3], precision: 4 }),
+        body: JSON.stringify({ operands: [1, 3], precision: 4 }),
       })
     })
 
     it('returns the response data on success', async () => {
-      const expected: CalculateResponse = { result: 1024, operation: 'power', operands: [2, 10] }
+      const expected: CalculateResponse = { result: 1024, operands: [2, 10] }
       mockFetch.mockResolvedValueOnce({
         ok: true,
         json: async () => expected,

@@ -7,13 +7,10 @@ definitions:
           type: number
         minItems: 1
         type: array
-      operation:
-        type: string
       precision:
         type: integer
     required:
     - operands
-    - operation
     type: object
   backend_internal_model.CalculateResponse:
     properties:
@@ -21,8 +18,6 @@ definitions:
         items:
           type: number
         type: array
-      operation:
-        type: string
       result:
         type: number
     type: object
@@ -40,13 +35,13 @@ info:
   title: Calculator API
   version: "1.0"
 paths:
-  /api/v1/calculate:
+  /add:
     post:
       consumes:
       - application/json
-      description: Execute a supported arithmetic operation with the given operands
+      description: Returns the sum of the two operands
       parameters:
-      - description: Calculation request
+      - description: Calculation request (operation is inferred from URL path)
         in: body
         name: request
         required: true
@@ -63,10 +58,36 @@ paths:
           description: Bad Request
           schema:
             $ref: '#/definitions/backend_internal_model.ErrorResponse'
-      summary: Perform a calculation
+      summary: Add two numbers
       tags:
       - calculate
-  /api/v1/health:
+  /divide:
+    post:
+      consumes:
+      - application/json
+      description: Returns the quotient of the two operands (a / b)
+      parameters:
+      - description: Calculation request (operation is inferred from URL path)
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/backend_internal_model.CalculateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/backend_internal_model.CalculateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/backend_internal_model.ErrorResponse'
+      summary: Divide two numbers
+      tags:
+      - calculate
+  /health:
     get:
       description: Returns the service health status
       produces:
@@ -81,4 +102,134 @@ paths:
       summary: Health check
       tags:
       - health
+  /multiply:
+    post:
+      consumes:
+      - application/json
+      description: Returns the product of the two operands
+      parameters:
+      - description: Calculation request (operation is inferred from URL path)
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/backend_internal_model.CalculateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/backend_internal_model.CalculateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/backend_internal_model.ErrorResponse'
+      summary: Multiply two numbers
+      tags:
+      - calculate
+  /percentage:
+    post:
+      consumes:
+      - application/json
+      description: Returns b% of a (for example, 20% of 50 = 10)
+      parameters:
+      - description: Calculation request (operation is inferred from URL path)
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/backend_internal_model.CalculateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/backend_internal_model.CalculateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/backend_internal_model.ErrorResponse'
+      summary: Percentage
+      tags:
+      - calculate
+  /power:
+    post:
+      consumes:
+      - application/json
+      description: Returns a raised to the power of b
+      parameters:
+      - description: Calculation request (operation is inferred from URL path)
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/backend_internal_model.CalculateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/backend_internal_model.CalculateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/backend_internal_model.ErrorResponse'
+      summary: Raise a to the power of b
+      tags:
+      - calculate
+  /sqrt:
+    post:
+      consumes:
+      - application/json
+      description: Returns the square root of the single operand
+      parameters:
+      - description: Calculation request (operation is inferred from URL path)
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/backend_internal_model.CalculateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/backend_internal_model.CalculateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/backend_internal_model.ErrorResponse'
+      summary: Square root
+      tags:
+      - calculate
+  /subtract:
+    post:
+      consumes:
+      - application/json
+      description: Returns the difference of the two operands (a - b)
+      parameters:
+      - description: Calculation request (operation is inferred from URL path)
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/backend_internal_model.CalculateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/backend_internal_model.CalculateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/backend_internal_model.ErrorResponse'
+      summary: Subtract two numbers
+      tags:
+      - calculate
 swagger: "2.0"

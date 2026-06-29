@@ -59,7 +59,7 @@ func main() {
 	})
 
 	// Rate limiting on the calculate endpoint
-	rate, err := limiter.NewRateFromFormatted("50-R1-m")
+	rate, err := limiter.NewRateFromFormatted("50-M")
 	if err != nil {
 		log.Fatalf("Failed to create rate limiter: %v", err)
 	}
@@ -70,11 +70,10 @@ func main() {
 	// Health check endpoint
 	r.GET("/api/v1/health", handler.HealthHandler)
 
-	// Calculator endpoints
+	// Per-operation calculator endpoints
 	v1 := r.Group("/api/v1")
-	{
-		v1.POST("/calculate", rateMiddleware, handler.CalculateHandler)
-	}
+	v1.Use(rateMiddleware)
+	handler.RegisterOperations(v1)
 
 	// Swagger docs — only in non-production environments
 	if os.Getenv("APP_ENV") != "production" {

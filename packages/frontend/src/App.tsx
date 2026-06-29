@@ -1,6 +1,6 @@
 import useCalculator from './context/calculatorContext'
-import Display from './components/Display'
-import ButtonGrid from './components/ButtonGrid'
+import Display from './packages/display/Display'
+import ButtonGrid from './packages/buttons/ButtonGrid'
 
 function App() {
   const { state, inputDigit, inputDecimal, inputOperator, inputClear, calculateResult } = useCalculator()

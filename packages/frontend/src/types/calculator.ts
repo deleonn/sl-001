@@ -8,7 +8,6 @@ export interface CalculateRequest {
 
 export interface CalculateResponse {
   result: number;
-  operation: Operation;
   operands: number[];
 }
 

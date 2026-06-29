@@ -8,10 +8,10 @@ import (
 
 // ValidationError codes.
 const (
-	ErrInvalidOperation   = "INVALID_OPERATION"
-	ErrWrongOperandCount  = "WRONG_OPERAND_COUNT"
-	ErrInvalidPrecision   = "INVALID_PRECISION"
-	ErrInvalidOperand     = "INVALID_OPERAND"
+	ErrInvalidOperation  = "INVALID_OPERATION"
+	ErrWrongOperandCount = "WRONG_OPERAND_COUNT"
+	ErrInvalidPrecision  = "INVALID_PRECISION"
+	ErrInvalidOperand    = "INVALID_OPERAND"
 )
 
 // ValidationError represents a typed validation error from request validation.
@@ -74,30 +74,27 @@ func operationalList() []string {
 }
 
 // CalculateRequest represents a calculation request from the client.
+// The operation is inferred from the URL path, not the request body.
 type CalculateRequest struct {
-	Operation string    `json:"operation" binding:"required"`
 	Operands  []float64 `json:"operands" binding:"required,min=1"`
 	Precision *int      `json:"precision,omitempty"`
 }
 
 // Validate checks the request for business-level validation beyond struct tags.
-func (r *CalculateRequest) Validate() error {
-	if r.Operation == "" {
-		return &ValidationError{Code: ErrInvalidOperation, Message: "operation is required"}
-	}
-
-	if !validOperations[r.Operation] {
+// The operation parameter is passed in because it comes from the URL path.
+func (r *CalculateRequest) Validate(operation string) error {
+	if !validOperations[operation] {
 		return &ValidationError{
 			Code:    ErrInvalidOperation,
-			Message: fmt.Sprintf("invalid operation: %q. must be one of: %s", r.Operation, strings.Join(operationalList(), ", ")),
+			Message: fmt.Sprintf("invalid operation: %q. must be one of: %s", operation, strings.Join(operationalList(), ", ")),
 		}
 	}
 
-	required := RequiredOperandCount(r.Operation)
+	required := RequiredOperandCount(operation)
 	if len(r.Operands) != required {
 		return &ValidationError{
 			Code:    ErrWrongOperandCount,
-			Message: fmt.Sprintf("operation %q requires %d operand(s), got %d", r.Operation, required, len(r.Operands)),
+			Message: fmt.Sprintf("operation %q requires %d operand(s), got %d", operation, required, len(r.Operands)),
 		}
 	}
 
@@ -131,9 +128,8 @@ func (r *CalculateRequest) DefaultPrecision() int {
 
 // CalculateResponse is returned on successful calculation.
 type CalculateResponse struct {
-	Result    float64   `json:"result"`
-	Operation string    `json:"operation"`
-	Operands  []float64 `json:"operands"`
+	Result   float64  `json:"result"`
+	Operands []float64 `json:"operands"`
 }
 
 // ErrorResponse is returned when a calculation fails.

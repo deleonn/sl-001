@@ -1,8 +1,4 @@
-interface DisplayProps {
-  display: string
-  previousResult: string
-  error: string | null
-}
+import type { DisplayProps } from './types'
 
 function Display({ display, previousResult, error }: DisplayProps) {
   const showValue = error || display || '0'

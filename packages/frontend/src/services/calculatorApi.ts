@@ -20,14 +20,11 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
 }
 
 export async function calculate(req: CalculateRequest): Promise<CalculateResponse> {
-  const body: CalculateRequest & { precision?: number } = {
-    ...req,
-    precision: req.precision ?? 2,
-  }
+  const { operation, ...body } = req
 
-  return request<CalculateResponse>(`${API_BASE}/calculate`, {
+  return request<CalculateResponse>(`${API_BASE}/${operation}`, {
     method: 'POST',
-    body: JSON.stringify(body),
+    body: JSON.stringify({ ...body, precision: body.precision ?? 2 }),
   })
 }
 
